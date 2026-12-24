@@ -16,7 +16,7 @@ td{min-width:72px;height:32px;padding:0}td button{width:100%;min-height:32px;hei
 td button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #ffe164;background:#574616;color:#fff4af}
 button:focus-visible{outline:2px solid #7fd8ff;outline-offset:-4px}button:hover{filter:brightness(1.2)}
 tbody tr:nth-child(4n+5)>*{border-top:5px solid #101924}
-tr:hover th,th.hover{color:#ffe164}th.chosen{color:#ffe164}
+tr:hover th,th.hover{color:#ffe164}th[data-role]{color:#a7b3c4}th.free{background:#123d34;color:#affed0}th[data-role].hover{color:#ffe164}.quota{display:block;font-weight:600;font-size:.875rem;line-height:1.55}.quota:before{content:"Ост. "}td button:disabled{cursor:default}tr.assigned .on:not([aria-pressed=true]){box-shadow:none;font-weight:400}tr.assigned th{color:#ffe164}
 th[data-role=mix]{border-bottom:2px solid #a798db}th[data-role=hero]{border-bottom:2px solid #579acb}th[data-role=titan]{border-bottom:2px solid #5ec593}
 .done{color:#9eafbf}.done button:not([aria-pressed=true]){opacity:.72}
 footer{padding:8px 15px 11px;font-size:.875rem;gap:6px 18px;color:#c5d6e5}#status{color:#ffe164}
@@ -25,9 +25,10 @@ footer{padding:8px 15px 11px;font-size:.875rem;gap:6px 18px;color:#c5d6e5}#statu
 <body><header><h1>ГЧ · Титаны<small>24.12.2026</small></h1>
 <nav aria-label="Роли игроков"><button data-filter="all">Все</button><button data-filter="titan">Титаны</button><button data-filter="hero">Герои</button><button data-filter="mix">Обе роли</button></nav></header>
 <main><table aria-label="Процент побед по игрокам и целям"><thead><tr id="head"><th scope="col">Цель</th></tr></thead><tbody></tbody></table></main>
-<footer><span id="status" aria-live="polite">До двух отметок на игрока</span><span>Белая рамка · план</span><span>Жёлтая · ваш выбор</span><span>Зелёный · от 90%</span><span>Серии от 4 до 200 боёв</span></footer>
+<footer><span id="status" aria-live="polite">Одна цель · один игрок</span><span id="asof"></span><span>Белая рамка · план</span><span>Жёлтая · ваш выбор</span><span>Зелёный · от 90%</span><span>Серии от 4 до 200 боёв</span></footer>
 <script>
-const data={"players": [["NelsoN", "titan"], ["Ptashka", "titan"], ["Anny", "titan"], ["Marik", "titan"], ["Mimoza +2", "titan"], ["ZonderS", "titan"], ["Django", "titan"], ["Malysh'", "mix"], ["VadBWB +5", "mix"], ["Professah", "mix"], ["Сапфир", "mix"], ["Maksimus", "hero"], ["bordish3", "hero"], ["tourist3000", "hero"], ["Neyron", "hero"], ["Zet", "hero"], ["Мурзик", "hero"], ["Enotik", "hero"], ["Gus Gus", "hero"], ["Mot", "hero"]], "rows": [["Мост 1", 5, ["100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "0%", "0%", "0%", "0%", "25%", "0%", "0%", "100%", "100%"]], ["Мост 2 ✓", -1, ["33,3%", "25%", "50%", "33,3%", "50%", "25%", "61%", "50%", "75%", "100%", "100%", "0%", "0%", "100%", "0%", "25%", "0%", "0%", "25%", "83,3%"]], ["Мост 3 ✓", -1, ["100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "50%", "87,5%", "100%", "100%", "100%", "83,3%", "75%", "100%", "100%", "100%", "100%"]], ["Мост 4 ✓", -1, ["48,5%", "41,7%", "50%", "50%", "58,3%", "25%", "62%", "50%", "83%", "100%", "100%", "0%", "0%", "100%", "0%", "0%", "0%", "0%", "0%", "50%"]], ["Источник Стихий 1", 2, ["100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "0%", "100%", "100%", "0%", "100%", "0%", "0%", "100%", "100%"]], ["Источник Стихий 2", 5, ["100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "50%", "75%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%"]], ["Источник Стихий 3", 8, ["20%", "12,5%", "37,5%", "62,5%", "65%", "60%", "74,5%", "62,5%", "100%", "100%", "100%", "0%", "0%", "100%", "0%", "50%", "0%", "0%", "50%", "75%"]], ["Источник Стихий 4", 0, ["100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "50%", "0%", "100%", "0%", "100%", "0%", "0%", "100%", "100%"]], ["Врата Природы 1", 6, ["25%", "33,3%", "55%", "79,5%", "87,5%", "67,5%", "76,5%", "82%", "97,5%", "100%", "100%", "25%", "0%", "100%", "25%", "75%", "0%", "0%", "100%", "75%"]], ["Врата Природы 2", 0, ["100%", "87,5%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "50%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%"]], ["Врата Природы 3", 2, ["87,5%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "50%", "87,5%", "0%", "0%", "100%", "50%", "91,7%", "25%", "25%", "100%", "100%"]], ["Врата Природы 4", 8, ["75%", "62,5%", "62,5%", "65%", "78,5%", "50%", "70%", "50%", "100%", "100%", "100%", "0%", "0%", "0%", "0%", "50%", "0%", "0%", "75%", "50%"]], ["Бастион Огня 1", 6, ["78%", "84,5%", "79%", "80,5%", "80%", "65%", "82%", "67,5%", "99,5%", "100%", "100%", "0%", "0%", "75%", "0%", "25%", "0%", "0%", "50%", "75%"]], ["Бастион Огня 2", 4, ["12,5%", "0%", "0%", "58,3%", "67%", "50%", "41,7%", "61,5%", "92,5%", "100%", "100%", "0%", "0%", "100%", "0%", "0%", "0%", "0%", "25%", "25%"]], ["Бастион Огня 3", 3, ["12,5%", "90%", "87,5%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "0%", "0%", "100%", "0%", "50%", "0%", "0%", "100%", "100%"]], ["Бастион Огня 4", 1, ["100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "75%", "87,5%", "100%", "100%", "100%", "91,7%", "75%", "100%", "100%", "100%", "100%"]], ["Бастион Льда 1", 1, ["100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "50%", "0%", "100%", "0%", "100%", "0%", "0%", "100%", "100%"]], ["Бастион Льда 2", 4, ["25%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "75%", "100%", "0%", "0%", "100%", "0%", "75%", "0%", "0%", "91,7%", "100%"]], ["Бастион Льда 3", 9, ["12,5%", "0%", "0%", "58,3%", "67%", "50%", "41,7%", "61,5%", "92,5%", "100%", "100%", "0%", "0%", "100%", "0%", "0%", "0%", "0%", "75%", "83,3%"]], ["Бастион Льда 4", 9, ["0%", "0%", "12,5%", "25%", "57%", "12,5%", "57,5%", "54%", "60,5%", "100%", "100%", "0%", "0%", "100%", "0%", "0%", "0%", "0%", "25%", "50%"]]]}
+const data={"players": [["NelsoN", "titan"], ["Ptashka", "titan"], ["Anny", "titan"], ["Marik", "titan"], ["Mimoza +2", "titan"], ["ZonderS", "titan"], ["Django", "titan"], ["Malysh'", "mix"], ["VadBWB +5", "mix"], ["Professah", "mix"], ["Сапфир", "mix"], ["Maksimus", "hero"], ["bordish3", "hero"], ["tourist3000", "hero"], ["Neyron", "hero"], ["Zet", "hero"], ["Мурзик", "hero"], ["Enotik", "hero"], ["Gus Gus", "hero"], ["Mot", "hero"]], "rows": [["Мост 1", 5, ["100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "0%", "0%", "0%", "0%", "25%", "0%", "0%", "100%", "100%"]], ["Мост 2 ✓", -1, ["33,3%", "25%", "50%", "33,3%", "50%", "25%", "61%", "50%", "75%", "100%", "100%", "0%", "0%", "100%", "0%", "25%", "0%", "0%", "25%", "83,3%"]], ["Мост 3 ✓", -1, ["100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "50%", "87,5%", "100%", "100%", "100%", "83,3%", "75%", "100%", "100%", "100%", "100%"]], ["Мост 4 ✓", -1, ["48,5%", "41,7%", "50%", "50%", "58,3%", "25%", "62%", "50%", "83%", "100%", "100%", "0%", "0%", "100%", "0%", "0%", "0%", "0%", "0%", "50%"]], ["Источник Стихий 1", 2, ["100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "0%", "100%", "100%", "0%", "100%", "0%", "0%", "100%", "100%"]], ["Источник Стихий 2", 5, ["100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "50%", "75%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%"]], ["Источник Стихий 3", 8, ["20%", "12,5%", "37,5%", "62,5%", "65%", "60%", "74,5%", "62,5%", "100%", "100%", "100%", "0%", "0%", "100%", "0%", "50%", "0%", "0%", "50%", "75%"]], ["Источник Стихий 4", 0, ["100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "50%", "0%", "100%", "0%", "100%", "0%", "0%", "100%", "100%"]], ["Врата Природы 1", 6, ["25%", "33,3%", "55%", "79,5%", "87,5%", "67,5%", "76,5%", "82%", "97,5%", "100%", "100%", "25%", "0%", "100%", "25%", "75%", "0%", "0%", "100%", "75%"]], ["Врата Природы 2", 0, ["100%", "87,5%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "50%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%"]], ["Врата Природы 3", 2, ["87,5%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "50%", "87,5%", "0%", "0%", "100%", "50%", "91,7%", "25%", "25%", "100%", "100%"]], ["Врата Природы 4", 8, ["75%", "62,5%", "62,5%", "65%", "78,5%", "50%", "70%", "50%", "100%", "100%", "100%", "0%", "0%", "0%", "0%", "50%", "0%", "0%", "75%", "50%"]], ["Бастион Огня 1", 6, ["78%", "84,5%", "79%", "80,5%", "80%", "65%", "82%", "67,5%", "99,5%", "100%", "100%", "0%", "0%", "75%", "0%", "25%", "0%", "0%", "50%", "75%"]], ["Бастион Огня 2", 4, ["12,5%", "0%", "0%", "58,3%", "67%", "50%", "41,7%", "61,5%", "92,5%", "100%", "100%", "0%", "0%", "100%", "0%", "0%", "0%", "0%", "25%", "25%"]], ["Бастион Огня 3", 3, ["12,5%", "90%", "87,5%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "0%", "0%", "100%", "0%", "50%", "0%", "0%", "100%", "100%"]], ["Бастион Огня 4", 1, ["100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "75%", "87,5%", "100%", "100%", "100%", "91,7%", "75%", "100%", "100%", "100%", "100%"]], ["Бастион Льда 1", 1, ["100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "50%", "0%", "100%", "0%", "100%", "0%", "0%", "100%", "100%"]], ["Бастион Льда 2", 4, ["25%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "100%", "75%", "100%", "0%", "0%", "100%", "0%", "75%", "0%", "0%", "91,7%", "100%"]], ["Бастион Льда 3", 9, ["12,5%", "0%", "0%", "58,3%", "67%", "50%", "41,7%", "61,5%", "92,5%", "100%", "100%", "0%", "0%", "100%", "0%", "0%", "0%", "0%", "75%", "83,3%"]], ["Бастион Льда 4", 9, ["0%", "0%", "12,5%", "25%", "57%", "12,5%", "57,5%", "54%", "60,5%", "100%", "100%", "0%", "0%", "100%", "0%", "0%", "0%", "0%", "25%", "50%"]]], "tries": [2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2], "time": "13:52"}
+document.querySelector('#asof').textContent='Свободные попытки · '+data.time+' МСК − ваш выбор'
 const key='titans-24-matrix-v2'
 let order=[]
 try{
@@ -36,16 +37,19 @@ try{
  else for(let j=0;j<220;j++)if(localStorage.getItem('titans-24-'+j)) order.push([j%11,Math.floor(j/11)])
 }catch{}
 if(!Array.isArray(order))order=[]
-const picks=data.players.map(()=>[])
-function add(c,r){
- const v=picks[c]
- if(v.includes(r))return
- if(v.length===2)v.shift()
- v.push(r)
+const openRow=r=>data.rows[r]&&!data.rows[r][0].includes('✓')
+const available=c=>data.tries[c]-order.filter(([player])=>player===c).length
+function select(c,r){
+ if(!openRow(r)||!data.tries[c])return
+ order=order.filter(([,row])=>row!==r)
+ if(!available(c))order.splice(order.findIndex(([player])=>player===c),1)
+ order.push([c,r])
 }
-for(const pair of order)if(Array.isArray(pair)&&pair.every(Number.isInteger)&&picks[pair[0]]&&data.rows[pair[1]])add(...pair)
+const saved=order
+order=[]
+for(const pair of saved)if(Array.isArray(pair)&&pair.length===2&&pair.every(Number.isInteger))select(...pair)
 function save(){
- try{localStorage.setItem(key,JSON.stringify(picks.flatMap((rows,c)=>rows.map(r=>[c,r]))))}catch{}
+ try{localStorage.setItem(key,JSON.stringify(order))}catch{}
 }
 save()
 const head=document.querySelector('#head'),body=document.querySelector('tbody'),statusLine=document.querySelector('#status')
@@ -53,7 +57,7 @@ function element(parent,type,text){
  const e=document.createElement(type);e.textContent=text;parent.append(e);return e
 }
 const headers=data.players.map(([name,role])=>{
- const h=element(head,'th',name);h.scope='col';h.dataset.role=role;return h
+ const h=element(head,'th',name);element(h,'span','').className='quota';h.scope='col';h.dataset.role=role;return h
 })
 const buttons=data.rows.map(([title,plan,values],r)=>{
  const tr=element(body,'tr','')
@@ -64,22 +68,35 @@ const buttons=data.rows.map(([title,plan,values],r)=>{
   const p=parseFloat(value.replace(',','.'))
   b.className=(p===100?'g':p>=90?'h':p>=70?'m':p>=40?'l':'r')+(plan===c?' on':'')
   b.setAttribute('aria-label',title+' · '+data.players[c][0]+' · '+value)
+  b.disabled=!openRow(r)||!data.tries[c]
   b.onclick=()=>{
-   let v=picks[c],i=v.indexOf(r),old=i<0&&v.length===2?v[0]:-1
-   if(i>=0)v.splice(i,1);else add(c,r)
-   paint(c);save()
-   statusLine.textContent=data.players[c][0]+' · '+v.length+'/2'+(old>=0?' · снята отметка «'+data.rows[old][0]+'»':'')
+   const owner=order.find(([,row])=>row===r)?.[0]
+   const old=available(c)===0?order.find(([player])=>player===c)[1]:null
+   if(owner===c)order=order.filter(([,row])=>row!==r)
+   else select(c,r)
+   paint();save()
+   const note=owner===c?'Снято':owner===undefined?data.players[c][0]:'Теперь '+data.players[c][0]+' вместо '+data.players[owner][0]
+   statusLine.textContent=title+' · '+note+(old!==null&&owner!==c?' · снято «'+data.rows[old][0]+'»':'')
   }
   b.onmouseenter=()=>headers[c].classList.add('hover')
   b.onmouseleave=()=>headers[c].classList.remove('hover')
   return b
  })
 })
-function paint(c){
- headers[c].classList.toggle('chosen',picks[c].length>0)
- buttons.forEach((row,r)=>row[c].setAttribute('aria-pressed',String(picks[c].includes(r))))
+function paint(){
+ headers.forEach((h,c)=>{
+  const left=available(c)
+  h.classList.toggle('free',left>0)
+  h.querySelector('.quota').textContent=left
+  h.title=data.players[c][0]+' · осталось попыток '+left+' из '+data.tries[c]
+ })
+ buttons.forEach((row,r)=>{
+  const owner=order.find(([,idx])=>idx===r)?.[0]
+  row[0].closest('tr').classList.toggle('assigned',owner!==undefined)
+  row.forEach((b,c)=>b.setAttribute('aria-pressed',String(c===owner)))
+ })
 }
-headers.forEach((_,c)=>paint(c))
+paint()
 const filters=[...document.querySelectorAll('nav button')]
 function filter(role){
  filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===role)))
