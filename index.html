@@ -23,7 +23,7 @@ footer{padding:8px 15px 11px;font-size:.875rem;gap:6px 18px;color:#c5d6e5}#statu
 @media(max-width:750px){header{padding:8px;gap:8px}nav{width:100%;display:grid;grid-template-columns:auto auto auto auto}nav button{padding:8px 4px;font-size:.875rem}th:first-child{min-width:136px}footer{padding:5px 10px 8px}h1{font-size:1rem}main{padding:0}td button{min-height:39px}}
 </style></head>
 <body><header><h1>ГЧ · Титаны<small>24.12.2026</small></h1>
-<nav aria-label="Роли игроков"><button data-filter="all">Все</button><button data-filter="titan">Титаны</button><button data-filter="hero">Герои</button><button data-filter="mix">Обе роли</button></nav></header>
+<nav aria-label="Роли игроков"><button data-filter="titan">Титаны</button><button data-filter="hero">Герои</button><button data-filter="mix">Обе роли</button></nav></header>
 <main><table aria-label="Процент побед по игрокам и целям"><thead><tr id="head"><th scope="col">Цель</th></tr></thead><tbody></tbody></table></main>
 <footer><span id="status" aria-live="polite">Одна цель · один игрок</span><span id="asof"></span><span>Белая рамка · план</span><span>Жёлтая · ваш выбор</span><span>Зелёный · от 90%</span><span>Серии от 4 до 200 боёв</span></footer>
 <script>
@@ -98,14 +98,20 @@ function paint(){
 }
 paint()
 const filters=[...document.querySelectorAll('nav button')]
-function filter(role){
- filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===role)))
+const selectedRoles=new Set()
+function filter(){
+ filters.forEach(b=>b.setAttribute('aria-pressed',String(selectedRoles.has(b.dataset.filter))))
  headers.forEach((h,c)=>{
-  h.hidden=role!=='all'&&h.dataset.role!==role
+  h.hidden=selectedRoles.size>0&&!selectedRoles.has(h.dataset.role)
   buttons.forEach(row=>row[c].parentElement.hidden=h.hidden)
  })
  document.querySelector('main').scrollLeft=0
 }
-filters.forEach(b=>b.onclick=()=>filter(b.dataset.filter))
-filter('all')
+filters.forEach(b=>b.onclick=()=>{
+ const role=b.dataset.filter
+ if(selectedRoles.has(role))selectedRoles.delete(role)
+ else selectedRoles.add(role)
+ filter()
+})
+filter()
 </script></body></html>
